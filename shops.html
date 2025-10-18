@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Local Shops — Explore Uzbekistan</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M2 12c0 5.523 4.477 10 10 10s10-4.477 10-10S17.523 2 12 2 2 6.477 2 12z" fill="#fff" />
+        </svg>
+        <div class="brand-text">
+          <h1>Explore Uzbekistan</h1>
+          <div class="small">Local ambassadors · Hidden gems · Interactive map</div>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Map</a>
+        <a href="ambassadors.html">Ambassadors</a>
+        <a href="businesses.html">Businesses</a>
+        <a href="shops.html" class="active">Local Shops</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h2>Local Shops — Hidden gems</h2>
+      <div class="filters">
+        <select id="filter-region" aria-label="Filter by region">
+          <option value="">All regions</option>
+        </select>
+        <button id="clear-filters" class="btn">Clear</button>
+      </div>
+      <div class="grid" id="shops-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Explore Uzbekistan · Built with standard web tech — no AI branding
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

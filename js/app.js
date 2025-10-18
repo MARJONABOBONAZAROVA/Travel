@@ -42,23 +42,31 @@ const businesses = [
 ];
 
 /* ---------- Init UI ---------- */
-document.getElementById('year').innerText = new Date().getFullYear();
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.innerText = new Date().getFullYear();
 
 /* Populate region filter */
 const regionSelect = document.getElementById('filter-region');
-regions.forEach(r=>{
-  const opt = document.createElement('option'); opt.value=r.id; opt.textContent=r.name; regionSelect.appendChild(opt);
-});
+if (regionSelect) {
+  regions.forEach(r=>{
+    const opt = document.createElement('option'); opt.value=r.id; opt.textContent=r.name; regionSelect.appendChild(opt);
+  });
+}
 
 /* Initialize Leaflet map */
-const map = L.map('map', {zoomControl:true, attributionControl:true}).setView([41.0,64.6], 5);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OpenStreetMap'}).addTo(map);
+let map = null;
+if (document.getElementById('map')){
+  map = L.map('map', {zoomControl:true, attributionControl:true}).setView([41.0,64.6], 5);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OpenStreetMap'}).addTo(map);
+}
 
 /* Add region markers */
-regions.forEach(r=>{
-  const marker = L.marker(r.coords).addTo(map);
-  marker.bindPopup(`<strong>${r.name}</strong><br><button onclick="openRegion('${r.id}')">Explore region</button>`);
-});
+if (map){
+  regions.forEach(r=>{
+    const marker = L.marker(r.coords).addTo(map);
+    marker.bindPopup(`<strong>${r.name}</strong><br><button onclick="openRegion('${r.id}')">Explore region</button>`);
+  });
+}
 
 /* Render items */
 function renderAmbassadors(filterRegion=''){
@@ -104,41 +112,47 @@ function renderShops(filterRegion=''){
 }
 
 /* Initial render */
-renderAmbassadors();
-renderBusinesses();
-renderShops();
+if (document.getElementById('amb-grid')) renderAmbassadors();
+if (document.getElementById('biz-grid')) renderBusinesses();
+if (document.getElementById('shops-grid')) renderShops();
 
 /* Filters behavior */
-document.getElementById('filter-region').addEventListener('change', (e)=>{
-  const val = e.target.value;
-  const cat = document.getElementById('filter-cat').value;
-  renderAmbassadors(val);
-  renderBusinesses(val, cat);
-  renderShops(val);
-});
-document.getElementById('filter-cat').addEventListener('change', (e)=>{
-  const cat = e.target.value;
-  const reg = document.getElementById('filter-region').value;
-  renderBusinesses(reg, cat);
-  renderShops(reg);
-});
-document.getElementById('clear-filters').addEventListener('click', ()=>{
-  document.getElementById('filter-region').value='';
-  document.getElementById('filter-cat').value='';
-  renderAmbassadors();
-  renderBusinesses();
-  renderShops();
-});
+if (document.getElementById('filter-region')){
+  document.getElementById('filter-region').addEventListener('change', (e)=>{
+    const val = e.target.value;
+    const cat = document.getElementById('filter-cat')?.value || '';
+    if (document.getElementById('amb-grid')) renderAmbassadors(val);
+    if (document.getElementById('biz-grid')) renderBusinesses(val, cat);
+    if (document.getElementById('shops-grid')) renderShops(val);
+  });
+}
+if (document.getElementById('filter-cat')){
+  document.getElementById('filter-cat').addEventListener('change', (e)=>{
+    const cat = e.target.value;
+    const reg = document.getElementById('filter-region')?.value || '';
+    if (document.getElementById('biz-grid')) renderBusinesses(reg, cat);
+    if (document.getElementById('shops-grid')) renderShops(reg);
+  });
+}
+if (document.getElementById('clear-filters')){
+  document.getElementById('clear-filters').addEventListener('click', ()=>{
+    if (document.getElementById('filter-region')) document.getElementById('filter-region').value='';
+    if (document.getElementById('filter-cat')) document.getElementById('filter-cat').value='';
+    if (document.getElementById('amb-grid')) renderAmbassadors();
+    if (document.getElementById('biz-grid')) renderBusinesses();
+    if (document.getElementById('shops-grid')) renderShops();
+  });
+}
 
 /* openRegion used by popup button */
 function openRegion(id){
   const r = regions.find(x=>x.id===id);
   if(!r) return;
-  map.setView(r.coords, 8, {animate:true});
-  document.getElementById('filter-region').value = id;
-  renderAmbassadors(id);
-  renderBusinesses(id, document.getElementById('filter-cat').value);
-  renderShops(id);
+  if (map) map.setView(r.coords, 8, {animate:true});
+  if (document.getElementById('filter-region')) document.getElementById('filter-region').value = id;
+  if (document.getElementById('amb-grid')) renderAmbassadors(id);
+  if (document.getElementById('biz-grid')) renderBusinesses(id, document.getElementById('filter-cat')?.value || '');
+  if (document.getElementById('shops-grid')) renderShops(id);
 }
 
 /* Gallery modal */
@@ -157,15 +171,19 @@ const galleryItems = [
   'https://picsum.photos/seed/g12/1200/800'
 ];
 const galleryGrid = document.getElementById('gallery-grid');
-galleryItems.forEach(url=>{
-  const i = document.createElement('img'); i.src=url; i.style.width='100%'; i.style.height='180px'; i.style.objectFit='cover';
-  const wrap = document.createElement('div'); wrap.appendChild(i);
-  galleryGrid.appendChild(wrap);
-});
 const modal = document.getElementById('modal');
-document.getElementById('open-gallery').addEventListener('click', ()=> modal.classList.add('open'));
-document.getElementById('close-modal').addEventListener('click', ()=> modal.classList.remove('open'));
-modal.addEventListener('click', (e)=> { if(e.target===modal) modal.classList.remove('open'); });
+if (galleryGrid){
+  galleryItems.forEach(url=>{
+    const i = document.createElement('img'); i.src=url; i.style.width='100%'; i.style.height='180px'; i.style.objectFit='cover';
+    const wrap = document.createElement('div'); wrap.appendChild(i);
+    galleryGrid.appendChild(wrap);
+  });
+}
+if (modal && document.getElementById('open-gallery') && document.getElementById('close-modal')){
+  document.getElementById('open-gallery').addEventListener('click', ()=> modal.classList.add('open'));
+  document.getElementById('close-modal').addEventListener('click', ()=> modal.classList.remove('open'));
+  modal.addEventListener('click', (e)=> { if(e.target===modal) modal.classList.remove('open'); });
+}
 
 /* Feedback (localStorage) */
 const form = document.getElementById('feedback-form');
@@ -183,18 +201,20 @@ function loadReviews(){
 }
 function escapeHtml(s){ return (s+'').replace(/[&<>"']/g, (m)=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m] || m)); }
 
-form.addEventListener('submit', (e)=>{
-  e.preventDefault();
-  const fd = new FormData(form);
-  const name = fd.get('name'), tel = fd.get('tel'), message = fd.get('message');
-  const arr = JSON.parse(localStorage.getItem('eu_reviews')||'[]');
-  arr.push({name, tel, message, ts: Date.now()});
-  localStorage.setItem('eu_reviews', JSON.stringify(arr));
-  form.reset();
+if (form){
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const fd = new FormData(form);
+    const name = fd.get('name'), tel = fd.get('tel'), message = fd.get('message');
+    const arr = JSON.parse(localStorage.getItem('eu_reviews')||'[]');
+    arr.push({name, tel, message, ts: Date.now()});
+    localStorage.setItem('eu_reviews', JSON.stringify(arr));
+    form.reset();
+    loadReviews();
+    alert('Rahmat! Fikringiz saqlandi (demo).');
+  });
   loadReviews();
-  alert('Rahmat! Fikringiz saqlandi (demo).');
-});
-loadReviews();
+}
 
 /* Keyboard accessibility: close modal on Escape */
-document.addEventListener('keydown', (e)=> { if(e.key==='Escape') modal.classList.remove('open'); });
+document.addEventListener('keydown', (e)=> { if(e.key==='Escape' && modal) modal.classList.remove('open'); });

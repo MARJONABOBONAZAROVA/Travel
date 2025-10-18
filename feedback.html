@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feedback — Explore Uzbekistan</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M2 12c0 5.523 4.477 10 10 10s10-4.477 10-10S17.523 2 12 2 2 6.477 2 12z" fill="#fff" />
+        </svg>
+        <div class="brand-text">
+          <h1>Explore Uzbekistan</h1>
+          <div class="small">Local ambassadors · Hidden gems · Interactive map</div>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Map</a>
+        <a href="ambassadors.html">Ambassadors</a>
+        <a href="businesses.html">Businesses</a>
+        <a href="shops.html">Local Shops</a>
+        <a href="feedback.html" class="active">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h2>Feedback & Reviews</h2>
+      <div class="two-col">
+        <form id="feedback-form" class="form-card" aria-label="Feedback form">
+          <input name="name" class="input" placeholder="Ismingiz" required>
+          <input name="tel" class="input" placeholder="Telefon (ixtiyoriy)">
+          <textarea name="message" class="input" placeholder="Tajriba yoki taklif" required></textarea>
+          <div style="margin-top:8px"><button class="btn" type="submit">Yuborish</button></div>
+        </form>
+        <div class="reviews">
+          <h3 class="small">So‘nggi fikrlar</h3>
+          <div id="reviews-list" class="reviews-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Explore Uzbekistan · Built with standard web tech — no AI branding
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
