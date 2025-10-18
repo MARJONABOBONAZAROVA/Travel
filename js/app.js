@@ -40,27 +40,41 @@ const businesses = [
 ];
 
 /* ---------- Init UI ---------- */
-document.getElementById('year').innerText = new Date().getFullYear();
+const yearEl = document.getElementById('year');
+if (yearEl) { yearEl.innerText = new Date().getFullYear(); }
 
-/* Populate region filter */
+/* Populate region filter (if present) */
 const regionSelect = document.getElementById('filter-region');
-regions.forEach(r=>{
-  const opt = document.createElement('option'); opt.value=r.id; opt.textContent=r.name; regionSelect.appendChild(opt);
-});
+if (regionSelect) {
+  regions.forEach(r=>{
+    const opt = document.createElement('option');
+    opt.value = r.id;
+    opt.textContent = r.name;
+    regionSelect.appendChild(opt);
+  });
+}
 
-/* Initialize Leaflet map */
-const map = L.map('map', {zoomControl:true, attributionControl:true}).setView([41.0,64.6], 5);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OpenStreetMap'}).addTo(map);
+/* Initialize Leaflet map (if present) */
+let map = null;
+const mapContainer = document.getElementById('map');
+if (mapContainer && typeof L !== 'undefined') {
+  map = L.map('map', {zoomControl:true, attributionControl:true}).setView([41.0,64.6], 5);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OpenStreetMap'}).addTo(map);
+}
 
-/* Add region markers */
-regions.forEach(r=>{
-  const marker = L.marker(r.coords).addTo(map);
-  marker.bindPopup(`<strong>${r.name}</strong><br><button onclick="openRegion('${r.id}')">Explore region</button>`);
-});
+/* Add region markers (if map exists) */
+if (map) {
+  regions.forEach(r=>{
+    const marker = L.marker(r.coords).addTo(map);
+    marker.bindPopup(`<strong>${r.name}</strong><br><button onclick="openRegion('${r.id}')">Explore region</button>`);
+  });
+}
 
 /* Render items */
 function renderAmbassadors(filterRegion=''){
-  const grid = document.getElementById('amb-grid'); grid.innerHTML='';
+  const grid = document.getElementById('amb-grid');
+  if (!grid) return;
+  grid.innerHTML='';
   const list = ambassadors.filter(a=> filterRegion? a.region===filterRegion : true);
   list.forEach(a=>{
     const el = document.createElement('div'); el.className='card';
@@ -70,7 +84,9 @@ function renderAmbassadors(filterRegion=''){
 }
 
 function renderBusinesses(region='', category=''){
-  const grid = document.getElementById('biz-grid'); grid.innerHTML='';
+  const grid = document.getElementById('biz-grid');
+  if (!grid) return;
+  grid.innerHTML='';
   const list = businesses.filter(b=>{
     return (region ? b.region===region : true) && (category ? b.category===category : true);
   });
@@ -101,41 +117,67 @@ function renderShops(filterRegion=''){
   });
 }
 
-/* Initial render */
+/* Regions list (if present) */
+function renderRegionList(){
+  const listEl = document.getElementById('region-list');
+  if (!listEl) return;
+  listEl.innerHTML = '';
+  regions.forEach(r=>{
+    const card = document.createElement('div'); card.className = 'card';
+    const img = `https://picsum.photos/seed/${r.id}/800/600`;
+    card.innerHTML = `<img src="${img}" alt="${r.name}"><div class="card-body"><h3 style="margin:6px 0">${r.name}</h3><div class="small">Featured spots and ambassadors</div><div style="margin-top:8px"><button class="btn" onclick="openRegion('${r.id}')">Explore</button></div></div>`;
+    listEl.appendChild(card);
+  });
+}
+
+/* Initial render (safe: only acts where elements exist) */
 renderAmbassadors();
 renderBusinesses();
 renderShops();
+renderRegionList();
 
 /* Filters behavior */
-document.getElementById('filter-region').addEventListener('change', (e)=>{
-  const val = e.target.value;
-  const cat = document.getElementById('filter-cat').value;
-  renderAmbassadors(val);
-  renderBusinesses(val, cat);
-  renderShops(val);
-});
-document.getElementById('filter-cat').addEventListener('change', (e)=>{
-  const cat = e.target.value;
-  const reg = document.getElementById('filter-region').value;
-  renderBusinesses(reg, cat);
-  renderShops(reg);
-});
-document.getElementById('clear-filters').addEventListener('click', ()=>{
-  document.getElementById('filter-region').value='';
-  document.getElementById('filter-cat').value='';
-  renderAmbassadors();
-  renderBusinesses();
-  renderShops();
-});
+const regionSelectEl = document.getElementById('filter-region');
+if (regionSelectEl) {
+  regionSelectEl.addEventListener('change', (e)=>{
+    const val = e.target.value;
+    const catEl = document.getElementById('filter-cat');
+    const cat = catEl ? catEl.value : '';
+    renderAmbassadors(val);
+    renderBusinesses(val, cat);
+    renderShops(val);
+  });
+}
+const catSelectEl = document.getElementById('filter-cat');
+if (catSelectEl) {
+  catSelectEl.addEventListener('change', (e)=>{
+    const cat = e.target.value;
+    const regEl = document.getElementById('filter-region');
+    const reg = regEl ? regEl.value : '';
+    renderBusinesses(reg, cat);
+    renderShops(reg);
+  });
+}
+const clearBtn = document.getElementById('clear-filters');
+if (clearBtn) {
+  clearBtn.addEventListener('click', ()=>{
+    const regEl = document.getElementById('filter-region'); if (regEl) regEl.value='';
+    const catEl = document.getElementById('filter-cat'); if (catEl) catEl.value='';
+    renderAmbassadors();
+    renderBusinesses();
+    renderShops();
+  });
+}
 
 /* openRegion used by popup button */
 function openRegion(id){
   const r = regions.find(x=>x.id===id);
   if(!r) return;
-  map.setView(r.coords, 8, {animate:true});
-  document.getElementById('filter-region').value = id;
+  if (map) { map.setView(r.coords, 8, {animate:true}); }
+  const regEl = document.getElementById('filter-region'); if (regEl) regEl.value = id;
+  const catEl = document.getElementById('filter-cat');
   renderAmbassadors(id);
-  renderBusinesses(id, document.getElementById('filter-cat').value);
+  renderBusinesses(id, catEl ? catEl.value : '');
   renderShops(id);
 }
 
@@ -155,15 +197,21 @@ const galleryItems = [
   'https://picsum.photos/seed/g12/1200/800'
 ];
 const galleryGrid = document.getElementById('gallery-grid');
-galleryItems.forEach(url=>{
-  const i = document.createElement('img'); i.src=url; i.style.width='100%'; i.style.height='180px'; i.style.objectFit='cover';
-  const wrap = document.createElement('div'); wrap.appendChild(i);
-  galleryGrid.appendChild(wrap);
-});
+if (galleryGrid) {
+  galleryItems.forEach(url=>{
+    const i = document.createElement('img'); i.src=url; i.style.width='100%'; i.style.height='180px'; i.style.objectFit='cover';
+    const wrap = document.createElement('div'); wrap.appendChild(i);
+    galleryGrid.appendChild(wrap);
+  });
+}
 const modal = document.getElementById('modal');
-document.getElementById('open-gallery').addEventListener('click', ()=> modal.classList.add('open'));
-document.getElementById('close-modal').addEventListener('click', ()=> modal.classList.remove('open'));
-modal.addEventListener('click', (e)=> { if(e.target===modal) modal.classList.remove('open'); });
+const openGalleryBtn = document.getElementById('open-gallery');
+const closeGalleryBtn = document.getElementById('close-modal');
+if (modal && openGalleryBtn && closeGalleryBtn) {
+  openGalleryBtn.addEventListener('click', ()=> modal.classList.add('open'));
+  closeGalleryBtn.addEventListener('click', ()=> modal.classList.remove('open'));
+  modal.addEventListener('click', (e)=> { if(e.target===modal) modal.classList.remove('open'); });
+}
 
 /* Feedback (localStorage) */
 const form = document.getElementById('feedback-form');
@@ -171,6 +219,7 @@ const reviewsList = document.getElementById('reviews-list');
 
 function loadReviews(){
   const data = JSON.parse(localStorage.getItem('eu_reviews')||'[]');
+  if (!reviewsList) return;
   reviewsList.innerHTML = '';
   if(data.length===0){ reviewsList.innerHTML = '<div class="card" style="padding:12px">Hech qanday fikr yo‘q — birinchi bo‘ling!</div>'; return;}
   data.slice().reverse().forEach(r=>{
@@ -178,22 +227,24 @@ function loadReviews(){
     el.innerHTML = `<strong>${escapeHtml(r.name||'Anonymous')}</strong><div class="small" style="margin-top:6px">${escapeHtml(r.message)}</div><div class="small" style="margin-top:8px;color:var(--muted)">Tel: ${escapeHtml(r.tel||'—')} · ${new Date(r.ts).toLocaleString()}</div>`;
     reviewsList.appendChild(el);
   });
-  }
+}
 function escapeHtml(s){ return (s+'').replace(/[&<>"']/g, (m)=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m] || m)); }
 
-form.addEventListener('submit', (e)=>{
-  e.preventDefault();
-  const fd = new FormData(form);
-  const name = fd.get('name'), tel = fd.get('tel'), message = fd.get('message');
-  const arr = JSON.parse(localStorage.getItem('eu_reviews')||'[]');
-  arr.push({name, tel, message, ts: Date.now()});
-  localStorage.setItem('eu_reviews', JSON.stringify(arr));
-  form.reset();
+if (form && reviewsList) {
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const fd = new FormData(form);
+    const name = fd.get('name'), tel = fd.get('tel'), message = fd.get('message');
+    const arr = JSON.parse(localStorage.getItem('eu_reviews')||'[]');
+    arr.push({name, tel, message, ts: Date.now()});
+    localStorage.setItem('eu_reviews', JSON.stringify(arr));
+    form.reset();
+    loadReviews();
+    alert('Rahmat! Fikringiz saqlandi (demo).');
+  });
   loadReviews();
-  alert('Rahmat! Fikringiz saqlandi (demo).');
-});
-loadReviews();
+}
 
 /* Keyboard accessibility: close modal on Escape */
-document.addEventListener('keydown', (e)=> { if(e.key==='Escape') modal.classList.remove('open'); });
+document.addEventListener('keydown', (e)=> { if(e.key==='Escape' && modal) modal.classList.remove('open'); });
 
