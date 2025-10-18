@@ -39,8 +39,11 @@ header{background:linear-gradient(90deg,#0f172a 0%, #123a66 100%); color:#fff; p
 .modal .box{width:90%; max-width:980px; background:#fff; border-radius:10px; overflow:hidden}
 .gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:6px; padding:6px}
 .meta{display:flex; justify-content:space-between; align-items:center; padding:10px 12px}
+.badges{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.badges .pill{background:#e6f0ff; color:#123a66}
 @media (max-width:900px){
   .hero-grid{grid-template-columns:1fr;}
   #map{height:45vh}
   .two-col{grid-template-columns:1fr}
 }
+

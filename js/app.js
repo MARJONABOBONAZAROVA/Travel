@@ -1,4 +1,3 @@
-/* ---------- Data ---------- */
 const regions = [
   {id:'tashkent', name:'Toshkent', coords:[41.2995,69.2401]},
   {id:'samarqand', name:'Samarqand', coords:[39.6542,66.9597]},
@@ -25,7 +24,6 @@ const ambassadors = [
   {id:'a7', name:'Madina (Navoiy)', region:'navoi', photo:'https://picsum.photos/seed/madina/800/600', bio:'Desert & eco trips', phone:'+998901234567'},
   {id:'a8', name:'Rustam (Xorazm)', region:'xorazm', photo:'https://picsum.photos/seed/rustam/800/600', bio:'Museum specialist', phone:'+998901234568'}
 ];
-
 const businesses = [
   {id:'b1', name:'Choyxona Samarkand', category:'restaurant', region:'samarqand', photo:'https://picsum.photos/seed/b1/800/600', phone:'+998901111111', price:'€', info:'Traditional tea house with local sweets', apps:['Telegram']},
   {id:'b2', name:'Artisan Buxoro', category:'local shop', region:'bukhara', photo:'https://picsum.photos/seed/b2/800/600', phone:'+998902222222', price:'$$', info:'Handmade suvenirs & ceramics'},
@@ -34,7 +32,11 @@ const businesses = [
   {id:'b5', name:'Fergana Silk Shop', category:'local shop', region:'fergana', photo:'https://picsum.photos/seed/b5/800/600', phone:'+998905555555', price:'$$', info:'Silk scarves & fabrics'},
   {id:'b6', name:'Samarkand Museum Cafe', category:'restaurant', region:'samarqand', photo:'https://picsum.photos/seed/b6/800/600', phone:'+998906666666', price:'€', info:'Cafe inside museum complex'},
   {id:'b7', name:'Andijon Tram Info', category:'transport', region:'andijon', photo:'https://picsum.photos/seed/b7/800/600', phone:'+998907777777', price:'—', info:'Local tram & bus routes'},
-  {id:'b8', name:'Navoi Desert Tours', category:'entertainment', region:'navoi', photo:'https://picsum.photos/seed/b8/800/600', phone:'+998908888888', price:'$$$', info:'4x4 desert excursions'}
+  {id:'b8', name:'Navoi Desert Tours', category:'entertainment', region:'navoi', photo:'https://picsum.photos/seed/b8/800/600', phone:'+998908888888', price:'$$$', info:'4x4 desert excursions'},
+  {id:'b9', name:'Tashkent Bus Info', category:'transport', region:'tashkent', photo:'https://picsum.photos/seed/bus/800/600', phone:'+998901212121', price:'—', info:'City bus routes and fares', apps:['Website']},
+  {id:'b10', name:'Yandex Taxi (Tashkent)', category:'transport', region:'tashkent', photo:'https://picsum.photos/seed/taxi/800/600', phone:'+998901010101', price:'€€', info:'Taxi booking via app', apps:['Yandex Go','Telegram']},
+  {id:'b11', name:'Museum of Applied Arts', category:'entertainment', region:'tashkent', photo:'https://picsum.photos/seed/museum/800/600', phone:'+998901313131', price:'€€', info:'Decorative arts museum'},
+  {id:'b12', name:'Khiva Craft Workshop', category:'local shop', region:'xorazm', photo:'https://picsum.photos/seed/khiva/800/600', phone:'+998909090909', price:'$$', info:'Wood carving & crafts', apps:['Instagram']}
 ];
 
 /* ---------- Init UI ---------- */
@@ -78,7 +80,23 @@ function renderBusinesses(region='', category=''){
   }
   list.forEach(b=>{
     const el = document.createElement('div'); el.className='card';
-    el.innerHTML = `<img src="${b.photo}" alt="${b.name}"><div class="card-body"><h3 style="margin:6px 0">${b.name} <span class="pill" style="float:right">${b.price}</span></h3><div class="small">${b.category} · ${regions.find(r=>r.id===b.region)?.name || b.region}</div><div style="margin-top:8px"><strong>Tel:</strong> ${b.phone}</div><p class="small" style="margin-top:8px">${b.info}</p></div>`;
+    const appsHtml = b.apps && b.apps.length ? `<div class="badges">${b.apps.map(a=>`<span class=\"pill\">${a}</span>`).join('')}</div>` : '';
+    el.innerHTML = `<img src="${b.photo}" alt="${b.name}"><div class="card-body"><h3 style="margin:6px 0">${b.name} <span class="pill" style="float:right">${b.price}</span></h3><div class="small">${b.category} · ${regions.find(r=>r.id===b.region)?.name || b.region}</div><div style="margin-top:8px"><strong>Tel:</strong> ${b.phone}</div><p class="small" style="margin-top:8px">${b.info}</p>${appsHtml}</div>`;
+    grid.appendChild(el);
+  });
+}
+
+function renderShops(filterRegion=''){
+  const grid = document.getElementById('shops-grid'); if(!grid) return; grid.innerHTML='';
+  const list = businesses.filter(b=> b.category==='local shop' && (filterRegion? b.region===filterRegion : true));
+  if(list.length===0){
+    grid.innerHTML = `<div class="card" style="padding:18px">Hech qanday do‘kon topilmadi.</div>`;
+    return;
+  }
+  list.forEach(b=>{
+    const el = document.createElement('div'); el.className='card';
+    const appsHtml = b.apps && b.apps.length ? `<div class="badges">${b.apps.map(a=>`<span class=\"pill\">${a}</span>`).join('')}</div>` : '';
+    el.innerHTML = `<img src="${b.photo}" alt="${b.name}"><div class="card-body"><h3 style="margin:6px 0">${b.name} <span class="pill" style="float:right">${b.price}</span></h3><div class="small">Local shop · ${regions.find(r=>r.id===b.region)?.name || b.region}</div><div style="margin-top:8px"><strong>Tel:</strong> ${b.phone}</div><p class="small" style="margin-top:8px">${b.info}</p>${appsHtml}</div>`;
     grid.appendChild(el);
   });
 }
@@ -86,6 +104,7 @@ function renderBusinesses(region='', category=''){
 /* Initial render */
 renderAmbassadors();
 renderBusinesses();
+renderShops();
 
 /* Filters behavior */
 document.getElementById('filter-region').addEventListener('change', (e)=>{
@@ -93,17 +112,20 @@ document.getElementById('filter-region').addEventListener('change', (e)=>{
   const cat = document.getElementById('filter-cat').value;
   renderAmbassadors(val);
   renderBusinesses(val, cat);
+  renderShops(val);
 });
 document.getElementById('filter-cat').addEventListener('change', (e)=>{
   const cat = e.target.value;
   const reg = document.getElementById('filter-region').value;
   renderBusinesses(reg, cat);
+  renderShops(reg);
 });
 document.getElementById('clear-filters').addEventListener('click', ()=>{
   document.getElementById('filter-region').value='';
   document.getElementById('filter-cat').value='';
   renderAmbassadors();
   renderBusinesses();
+  renderShops();
 });
 
 /* openRegion used by popup button */
@@ -114,6 +136,7 @@ function openRegion(id){
   document.getElementById('filter-region').value = id;
   renderAmbassadors(id);
   renderBusinesses(id, document.getElementById('filter-cat').value);
+  renderShops(id);
 }
 
 /* Gallery modal */
@@ -123,7 +146,13 @@ const galleryItems = [
   'https://picsum.photos/seed/g3/1200/800',
   'https://picsum.photos/seed/g4/1200/800',
   'https://picsum.photos/seed/g5/1200/800',
-  'https://picsum.photos/seed/g6/1200/800'
+  'https://picsum.photos/seed/g6/1200/800',
+  'https://picsum.photos/seed/g7/1200/800',
+  'https://picsum.photos/seed/g8/1200/800',
+  'https://picsum.photos/seed/g9/1200/800',
+  'https://picsum.photos/seed/g10/1200/800',
+  'https://picsum.photos/seed/g11/1200/800',
+  'https://picsum.photos/seed/g12/1200/800'
 ];
 const galleryGrid = document.getElementById('gallery-grid');
 galleryItems.forEach(url=>{
@@ -149,7 +178,7 @@ function loadReviews(){
     el.innerHTML = `<strong>${escapeHtml(r.name||'Anonymous')}</strong><div class="small" style="margin-top:6px">${escapeHtml(r.message)}</div><div class="small" style="margin-top:8px;color:var(--muted)">Tel: ${escapeHtml(r.tel||'—')} · ${new Date(r.ts).toLocaleString()}</div>`;
     reviewsList.appendChild(el);
   });
-}
+  }
 function escapeHtml(s){ return (s+'').replace(/[&<>"']/g, (m)=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m] || m)); }
 
 form.addEventListener('submit', (e)=>{
@@ -167,3 +196,4 @@ loadReviews();
 
 /* Keyboard accessibility: close modal on Escape */
 document.addEventListener('keydown', (e)=> { if(e.key==='Escape') modal.classList.remove('open'); });
+
