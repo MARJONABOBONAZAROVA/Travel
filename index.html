@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Explore Uzbekistan — Demo (no AI branding)</title>
+
+  <!-- Leaflet CSS (CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+  <!-- Local styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M2 12c0 5.523 4.477 10 10 10s10-4.477 10-10S17.523 2 12 2 2 6.477 2 12z" fill="#fff" />
+        </svg>
+        <div class="brand-text">
+          <h1>Explore Uzbekistan</h1>
+          <div class="small">Local ambassadors · Hidden gems · Interactive map</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#map-section">Map</a>
+        <a href="#amb">Ambassadors</a>
+        <a href="#biz">Businesses</a>
+        <a href="#feedback">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <h2>Discover Uzbekistan — by region</h2>
+          <p class="small">Interactive map with 13 regions (12 provinces + Qoraqalpog‘iston). Explore ambassadors, local shops, museums and transport options curated for travelers.</p>
+
+          <div class="filters">
+            <select id="filter-region" aria-label="Filter by region">
+              <option value="">All regions</option>
+            </select>
+
+            <select id="filter-cat" aria-label="Filter by category">
+              <option value="">All categories</option>
+              <option value="restaurant">Restaurant</option>
+              <option value="local shop">Local Shop</option>
+              <option value="entertainment">Entertainment</option>
+              <option value="transport">Transport</option>
+            </select>
+
+            <button id="clear-filters" class="btn">Clear</button>
+          </div>
+
+          <div class="small" style="margin-top:12px">Tip: Click a region marker on the map to jump to featured items and ambassadors.</div>
+        </div>
+
+        <div>
+          <div class="card map-card">
+            <div id="map" role="application" aria-label="Interactive map"></div>
+          </div>
+
+          <div class="hero-actions">
+            <button id="open-gallery" class="btn">View Gallery</button>
+            <a class="cta" href="#feedback">Leave Feedback</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="amb" class="section">
+      <h2>Local Ambassadors (8)</h2>
+      <div class="grid" id="amb-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="biz" class="section">
+      <h2>Businesses — Local shops, Restaurants, Entertainment, Transport</h2>
+      <div class="grid" id="biz-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="feedback" class="section">
+      <h2>Feedback & Reviews</h2>
+      <div class="two-col">
+        <form id="feedback-form" class="form-card" aria-label="Feedback form">
+          <input name="name" class="input" placeholder="Ismingiz" required>
+          <input name="tel" class="input" placeholder="Telefon (ixtiyoriy)">
+          <textarea name="message" class="input" placeholder="Tajriba yoki taklif" required></textarea>
+          <div style="margin-top:8px"><button class="btn" type="submit">Yuborish</button></div>
+        </form>
+
+        <div class="reviews">
+          <h3 class="small">So‘nggi fikrlar</h3>
+          <div id="reviews-list" class="reviews-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Explore Uzbekistan · Built with standard web tech — no AI branding
+  </footer>
+
+  <!-- Gallery modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="box" role="dialog" aria-modal="true">
+      <div class="meta">
+        <div><strong>Gallery</strong> · Uzbekistan highlights</div>
+        <div><button id="close-modal" class="btn">Close</button></div>
+      </div>
+      <div class="gallery" id="gallery-grid" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS (CDN) -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- Local app script -->
+  <script src="js/app.js"></script>
+</body>
+</html>
