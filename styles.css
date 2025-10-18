@@ -13,6 +13,7 @@ header{background:linear-gradient(90deg,#0f172a 0%, #123a66 100%); color:#fff; p
 .brand-text h1{font-size:20px;margin:0}
 .main-nav{margin-left:auto}
 .main-nav a{color:rgba(255,255,255,0.9); text-decoration:none; margin-left:14px; font-size:14px}
+.main-nav a:hover{color:#fff; text-decoration:underline}
 .hero{padding:24px 0; border-bottom:1px solid rgba(0,0,0,0.03)}
 .hero-grid{display:grid; grid-template-columns:1fr 380px; gap:18px; align-items:start;}
 .hero-card{background:var(--card-bg); padding:18px; border-radius:12px; box-shadow:0 6px 18px rgba(16,24,40,0.06)}
@@ -46,4 +47,12 @@ header{background:linear-gradient(90deg,#0f172a 0%, #123a66 100%); color:#fff; p
   #map{height:45vh}
   .two-col{grid-template-columns:1fr}
 }
+
+/* Footer */
+.site-footer{background:#0f172a; color:#cbd5e1; margin-top:24px;}
+.footer-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; padding:18px 18px 6px;}
+.footer-col h4{color:#fff; margin:0 0 8px; font-size:14px}
+.footer-col a{display:block; color:#cbd5e1; text-decoration:none; font-size:14px; margin:6px 0}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1); padding:12px 18px; font-size:13px}
 
