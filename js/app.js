@@ -15,28 +15,28 @@ const regions = [
 ];
 
 const ambassadors = [
-  {id:'a1', name:'Aziza (Samarkand)', region:'samarqand', photo:'https://picsum.photos/seed/aziza/800/600', bio:'Guide & photographer — samarkand heritage', phone:'+998901234561', social:{instagram:'@aziza'}},
-  {id:'a2', name:'Diyor (Buxoro)', region:'bukhara', photo:'https://picsum.photos/seed/diyor/800/600', bio:'Local history specialist', phone:'+998901234562', social:{telegram:'@diyor'}},
-  {id:'a3', name:'Nilufar (Toshkent)', region:'tashkent', photo:'https://picsum.photos/seed/nilufar/800/600', bio:'Food & cafes curator', phone:'+998901234563'},
-  {id:'a4', name:'Bek (Namangan)', region:'namangan', photo:'https://picsum.photos/seed/bek/800/600', bio:'Hiking & mountain trips', phone:'+998901234564'},
-  {id:'a5', name:'Gulnoza (Andijon)', region:'andijon', photo:'https://picsum.photos/seed/gulnoza/800/600', bio:'Cultural tours', phone:'+998901234565'},
-  {id:'a6', name:'Samandar (Fargʻona)', region:'fergana', photo:'https://picsum.photos/seed/sam/800/600', bio:'Artisan & silk contacts', phone:'+998901234566'},
-  {id:'a7', name:'Madina (Navoiy)', region:'navoi', photo:'https://picsum.photos/seed/madina/800/600', bio:'Desert & eco trips', phone:'+998901234567'},
-  {id:'a8', name:'Rustam (Xorazm)', region:'xorazm', photo:'https://picsum.photos/seed/rustam/800/600', bio:'Museum specialist', phone:'+998901234568'}
+  {id:'a1', name:'Aziza (Samarkand)', region:'samarqand', photo:'images/ambassadors/a1.svg', bio:'Guide & photographer — samarkand heritage', phone:'+998901234561', social:{instagram:'@aziza'}},
+  {id:'a2', name:'Diyor (Buxoro)', region:'bukhara', photo:'images/ambassadors/a2.svg', bio:'Local history specialist', phone:'+998901234562', social:{telegram:'@diyor'}},
+  {id:'a3', name:'Nilufar (Toshkent)', region:'tashkent', photo:'images/ambassadors/a3.svg', bio:'Food & cafes curator', phone:'+998901234563'},
+  {id:'a4', name:'Bek (Namangan)', region:'namangan', photo:'images/ambassadors/a4.svg', bio:'Hiking & mountain trips', phone:'+998901234564'},
+  {id:'a5', name:'Gulnoza (Andijon)', region:'andijon', photo:'images/ambassadors/a5.svg', bio:'Cultural tours', phone:'+998901234565'},
+  {id:'a6', name:'Samandar (Fargʻona)', region:'fergana', photo:'images/ambassadors/a6.svg', bio:'Artisan & silk contacts', phone:'+998901234566'},
+  {id:'a7', name:'Madina (Navoiy)', region:'navoi', photo:'images/ambassadors/a7.svg', bio:'Desert & eco trips', phone:'+998901234567'},
+  {id:'a8', name:'Rustam (Xorazm)', region:'xorazm', photo:'images/ambassadors/a8.svg', bio:'Museum specialist', phone:'+998901234568'}
 ];
 const businesses = [
-  {id:'b1', name:'Choyxona Samarkand', category:'restaurant', region:'samarqand', photo:'https://picsum.photos/seed/b1/800/600', phone:'+998901111111', price:'€', info:'Traditional tea house with local sweets', apps:['Telegram']},
-  {id:'b2', name:'Artisan Buxoro', category:'local shop', region:'bukhara', photo:'https://picsum.photos/seed/b2/800/600', phone:'+998902222222', price:'$$', info:'Handmade suvenirs & ceramics'},
-  {id:'b3', name:'Xorazm Museum', category:'entertainment', region:'xorazm', photo:'https://picsum.photos/seed/b3/800/600', phone:'+998903333333', price:'€', info:'Regional history museum'},
-  {id:'b4', name:'Tashkent Metro Info', category:'transport', region:'tashkent', photo:'https://picsum.photos/seed/b4/800/600', phone:'+998904444444', price:'—', info:'Metro lines, timings; card payments accepted'},
-  {id:'b5', name:'Fergana Silk Shop', category:'local shop', region:'fergana', photo:'https://picsum.photos/seed/b5/800/600', phone:'+998905555555', price:'$$', info:'Silk scarves & fabrics'},
-  {id:'b6', name:'Samarkand Museum Cafe', category:'restaurant', region:'samarqand', photo:'https://picsum.photos/seed/b6/800/600', phone:'+998906666666', price:'€', info:'Cafe inside museum complex'},
-  {id:'b7', name:'Andijon Tram Info', category:'transport', region:'andijon', photo:'https://picsum.photos/seed/b7/800/600', phone:'+998907777777', price:'—', info:'Local tram & bus routes'},
-  {id:'b8', name:'Navoi Desert Tours', category:'entertainment', region:'navoi', photo:'https://picsum.photos/seed/b8/800/600', phone:'+998908888888', price:'$$$', info:'4x4 desert excursions'},
-  {id:'b9', name:'Tashkent Bus Info', category:'transport', region:'tashkent', photo:'https://picsum.photos/seed/bus/800/600', phone:'+998901212121', price:'—', info:'City bus routes and fares', apps:['Website']},
-  {id:'b10', name:'Yandex Taxi (Tashkent)', category:'transport', region:'tashkent', photo:'https://picsum.photos/seed/taxi/800/600', phone:'+998901010101', price:'€€', info:'Taxi booking via app', apps:['Yandex Go','Telegram']},
-  {id:'b11', name:'Museum of Applied Arts', category:'entertainment', region:'tashkent', photo:'https://picsum.photos/seed/museum/800/600', phone:'+998901313131', price:'€€', info:'Decorative arts museum'},
-  {id:'b12', name:'Khiva Craft Workshop', category:'local shop', region:'xorazm', photo:'https://picsum.photos/seed/khiva/800/600', phone:'+998909090909', price:'$$', info:'Wood carving & crafts', apps:['Instagram']}
+  {id:'b1', name:'Choyxona Samarkand', category:'restaurant', region:'samarqand', photo:'images/businesses/b1.svg', phone:'+998901111111', price:'€', info:'Traditional tea house with local sweets', apps:['Telegram']},
+  {id:'b2', name:'Artisan Buxoro', category:'local shop', region:'bukhara', photo:'images/businesses/b2.svg', phone:'+998902222222', price:'$$', info:'Handmade suvenirs & ceramics'},
+  {id:'b3', name:'Xorazm Museum', category:'entertainment', region:'xorazm', photo:'images/businesses/b3.svg', phone:'+998903333333', price:'€', info:'Regional history museum'},
+  {id:'b4', name:'Tashkent Metro Info', category:'transport', region:'tashkent', photo:'images/businesses/b4.svg', phone:'+998904444444', price:'—', info:'Metro lines, timings; card payments accepted'},
+  {id:'b5', name:'Fergana Silk Shop', category:'local shop', region:'fergana', photo:'images/businesses/b5.svg', phone:'+998905555555', price:'$$', info:'Silk scarves & fabrics'},
+  {id:'b6', name:'Samarkand Museum Cafe', category:'restaurant', region:'samarqand', photo:'images/businesses/b6.svg', phone:'+998906666666', price:'€', info:'Cafe inside museum complex'},
+  {id:'b7', name:'Andijon Tram Info', category:'transport', region:'andijon', photo:'images/businesses/b7.svg', phone:'+998907777777', price:'—', info:'Local tram & bus routes'},
+  {id:'b8', name:'Navoi Desert Tours', category:'entertainment', region:'navoi', photo:'images/businesses/b8.svg', phone:'+998908888888', price:'$$$', info:'4x4 desert excursions'},
+  {id:'b9', name:'Tashkent Bus Info', category:'transport', region:'tashkent', photo:'images/businesses/b9.svg', phone:'+998901212121', price:'—', info:'City bus routes and fares', apps:['Website']},
+  {id:'b10', name:'Yandex Taxi (Tashkent)', category:'transport', region:'tashkent', photo:'images/businesses/b10.svg', phone:'+998901010101', price:'€€', info:'Taxi booking via app', apps:['Yandex Go','Telegram']},
+  {id:'b11', name:'Museum of Applied Arts', category:'entertainment', region:'tashkent', photo:'images/businesses/b11.svg', phone:'+998901313131', price:'€€', info:'Decorative arts museum'},
+  {id:'b12', name:'Khiva Craft Workshop', category:'local shop', region:'xorazm', photo:'images/businesses/b12.svg', phone:'+998909090909', price:'$$', info:'Wood carving & crafts', apps:['Instagram']}
 ];
 
 /* ---------- Init UI ---------- */
@@ -64,7 +64,7 @@ function renderAmbassadors(filterRegion=''){
   const list = ambassadors.filter(a=> filterRegion? a.region===filterRegion : true);
   list.forEach(a=>{
     const el = document.createElement('div'); el.className='card';
-    el.innerHTML = `<img src="${a.photo}" alt="${a.name}"><div class="card-body"><h3 style="margin:6px 0">${a.name}</h3><div class="small">${regions.find(r=>r.id===a.region)?.name || a.region} · ${a.bio}</div><div style="margin-top:8px"><strong>Tel:</strong> ${a.phone || '—'}</div></div>`;
+    el.innerHTML = `<img src="${a.photo}" alt="${a.name}" onerror="this.onerror=null;this.src='images/ambassadors/default.svg'"><div class="card-body"><h3 style="margin:6px 0">${a.name}</h3><div class="small">${regions.find(r=>r.id===a.region)?.name || a.region} · ${a.bio}</div><div style="margin-top:8px"><strong>Tel:</strong> ${a.phone || '—'}</div></div>`;
     grid.appendChild(el);
   });
 }
@@ -81,7 +81,7 @@ function renderBusinesses(region='', category=''){
   list.forEach(b=>{
     const el = document.createElement('div'); el.className='card';
     const appsHtml = b.apps && b.apps.length ? `<div class="badges">${b.apps.map(a=>`<span class=\"pill\">${a}</span>`).join('')}</div>` : '';
-    el.innerHTML = `<img src="${b.photo}" alt="${b.name}"><div class="card-body"><h3 style="margin:6px 0">${b.name} <span class="pill" style="float:right">${b.price}</span></h3><div class="small">${b.category} · ${regions.find(r=>r.id===b.region)?.name || b.region}</div><div style="margin-top:8px"><strong>Tel:</strong> ${b.phone}</div><p class="small" style="margin-top:8px">${b.info}</p>${appsHtml}</div>`;
+    el.innerHTML = `<img src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='images/businesses/default.svg'"><div class="card-body"><h3 style="margin:6px 0">${b.name} <span class="pill" style="float:right">${b.price}</span></h3><div class="small">${b.category} · ${regions.find(r=>r.id===b.region)?.name || b.region}</div><div style="margin-top:8px"><strong>Tel:</strong> ${b.phone}</div><p class="small" style="margin-top:8px">${b.info}</p>${appsHtml}</div>`;
     grid.appendChild(el);
   });
 }
@@ -96,7 +96,7 @@ function renderShops(filterRegion=''){
   list.forEach(b=>{
     const el = document.createElement('div'); el.className='card';
     const appsHtml = b.apps && b.apps.length ? `<div class="badges">${b.apps.map(a=>`<span class=\"pill\">${a}</span>`).join('')}</div>` : '';
-    el.innerHTML = `<img src="${b.photo}" alt="${b.name}"><div class="card-body"><h3 style="margin:6px 0">${b.name} <span class="pill" style="float:right">${b.price}</span></h3><div class="small">Local shop · ${regions.find(r=>r.id===b.region)?.name || b.region}</div><div style="margin-top:8px"><strong>Tel:</strong> ${b.phone}</div><p class="small" style="margin-top:8px">${b.info}</p>${appsHtml}</div>`;
+    el.innerHTML = `<img src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='images/businesses/default.svg'"><div class="card-body"><h3 style="margin:6px 0">${b.name} <span class="pill" style="float:right">${b.price}</span></h3><div class="small">Local shop · ${regions.find(r=>r.id===b.region)?.name || b.region}</div><div style="margin-top:8px"><strong>Tel:</strong> ${b.phone}</div><p class="small" style="margin-top:8px">${b.info}</p>${appsHtml}</div>`;
     grid.appendChild(el);
   });
 }
@@ -141,22 +141,22 @@ function openRegion(id){
 
 /* Gallery modal */
 const galleryItems = [
-  'https://picsum.photos/seed/g1/1200/800',
-  'https://picsum.photos/seed/g2/1200/800',
-  'https://picsum.photos/seed/g3/1200/800',
-  'https://picsum.photos/seed/g4/1200/800',
-  'https://picsum.photos/seed/g5/1200/800',
-  'https://picsum.photos/seed/g6/1200/800',
-  'https://picsum.photos/seed/g7/1200/800',
-  'https://picsum.photos/seed/g8/1200/800',
-  'https://picsum.photos/seed/g9/1200/800',
-  'https://picsum.photos/seed/g10/1200/800',
-  'https://picsum.photos/seed/g11/1200/800',
-  'https://picsum.photos/seed/g12/1200/800'
+  'images/gallery/g1.svg',
+  'images/gallery/g2.svg',
+  'images/gallery/g3.svg',
+  'images/gallery/g4.svg',
+  'images/gallery/g5.svg',
+  'images/gallery/g6.svg',
+  'images/gallery/g7.svg',
+  'images/gallery/g8.svg',
+  'images/gallery/g9.svg',
+  'images/gallery/g10.svg',
+  'images/gallery/g11.svg',
+  'images/gallery/g12.svg'
 ];
 const galleryGrid = document.getElementById('gallery-grid');
 galleryItems.forEach(url=>{
-  const i = document.createElement('img'); i.src=url; i.style.width='100%'; i.style.height='180px'; i.style.objectFit='cover';
+  const i = document.createElement('img'); i.src=url; i.alt='Gallery image'; i.style.width='100%'; i.style.height='180px'; i.style.objectFit='cover'; i.onerror = ()=> { i.onerror=null; i.src='images/gallery/default.svg'; };
   const wrap = document.createElement('div'); wrap.appendChild(i);
   galleryGrid.appendChild(wrap);
 });
