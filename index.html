@@ -71,6 +71,18 @@
         </div>
       </div>
     </section>
+
+    <!-- Stories section -->
+    <section id="stories" class="section">
+      <div class="stories-header">
+        <h2>Stories</h2>
+        <div class="story-actions">
+          <button id="add-story-btn" class="btn">Story qo'shish</button>
+          <input id="story-input" type="file" accept="image/*,video/*" multiple hidden>
+        </div>
+      </div>
+      <div class="stories-strip" id="stories-strip" aria-live="polite"></div>
+    </section>
     <section id="amb" class="section">
       <h2>Local Ambassadors (8)</h2>
       <div class="grid" id="amb-grid" aria-live="polite"></div>
@@ -113,9 +125,24 @@
     <div class="box" role="dialog" aria-modal="true">
       <div class="meta">
         <div><strong>Gallery</strong> · Uzbekistan highlights</div>
-        <div><button id="close-modal" class="btn">Close</button></div>
+        <div style="display:flex; gap:8px; align-items:center">
+          <button id="upload-gallery-btn" class="btn">Media qo'shish</button>
+          <input id="gallery-input" type="file" accept="image/*,video/*" multiple hidden>
+          <button id="close-modal" class="btn">Close</button>
+        </div>
       </div>
       <div class="gallery" id="gallery-grid" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Story viewer modal -->
+  <div id="story-modal" class="modal" aria-hidden="true">
+    <div class="box story-box" role="dialog" aria-modal="true">
+      <div class="meta">
+        <div><strong>Story</strong></div>
+        <div><button id="close-story-modal" class="btn">Close</button></div>
+      </div>
+      <div class="story-viewer" id="story-viewer"></div>
     </div>
   </div>
 

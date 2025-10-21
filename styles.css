@@ -47,3 +47,19 @@ header{background:linear-gradient(90deg,#0f172a 0%, #123a66 100%); color:#fff; p
   .two-col{grid-template-columns:1fr}
 }
 
+/* Stories */
+.stories-header{display:flex; align-items:center; justify-content:space-between}
+.stories-strip{display:flex; gap:10px; overflow:auto; padding:8px 2px}
+.story-avatar{flex:0 0 auto; width:80px; height:80px; border-radius:999px; overflow:hidden; border:3px solid #e6f0ff; position:relative; cursor:pointer}
+.story-avatar img, .story-avatar video{width:100%; height:100%; object-fit:cover; display:block}
+.story-avatar .badge{position:absolute; right:-6px; bottom:-6px; background:var(--accent); color:#fff; padding:2px 6px; border-radius:999px; font-size:12px}
+
+/* Story viewer */
+.story-box{max-width:620px}
+.story-viewer{display:flex; align-items:center; justify-content:center; padding:8px}
+.story-viewer img, .story-viewer video{max-width:100%; max-height:70vh; border-radius:8px}
+
+/* Minor UI polish for inputs inside meta area */
+.meta input[type="file"]{display:none}
+.meta .btn{white-space:nowrap}
+
